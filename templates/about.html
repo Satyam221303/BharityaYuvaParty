@@ -1,0 +1,130 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+    <div class="about-hero-content">
+        <span class="about-tag">ABOUT OUR ORGANIZATION</span>
+
+        <h1>About Bharitya Yuva Party</h1>
+
+        <p>
+            Welcome to Bharitya Yuva Party.
+            Learn about our organization, vision, mission
+            and commitment to public participation.
+        </p>
+
+        <a href="{{ url_for('join') }}" class="about-btn">
+            Become a Member <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="about-intro">
+    <div class="about-container">
+
+        <div class="about-heading">
+            <span>WHO WE ARE</span>
+            <h2>भारतीय युवा पार्टी</h2>
+            <div class="about-line"></div>
+        </div>
+
+        <p>
+            Bharitya Yuva Party (BYP) is an organization
+            focused on youth participation, public engagement
+            and organizational development.
+
+            This section introduces the organization,
+            its structure and its activities.
+        </p>
+
+    </div>
+</section>
+
+<!-- VISION AND MISSION -->
+<section class="vision-mission">
+    <div class="about-container">
+
+        <div class="about-card">
+            <div class="about-icon">
+                <i class="bi bi-eye"></i>
+            </div>
+
+            <h2>Our Vision</h2>
+
+            <p>
+                Add the official vision statement of
+                Bharitya Yuva Party here.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon">
+                <i class="bi bi-bullseye"></i>
+            </div>
+
+            <h2>Our Mission</h2>
+
+            <p>
+                Add the official mission statement of
+                Bharitya Yuva Party here.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="core-values">
+    <div class="about-container">
+
+        <div class="about-heading">
+            <span>OUR PRINCIPLES</span>
+            <h2>Our Core Values</h2>
+            <div class="about-line"></div>
+        </div>
+
+        <div class="values-grid">
+
+            <div class="value-item">
+                <i class="bi bi-people"></i>
+                <h3>Participation</h3>
+                <p>Encouraging public participation in organizational activities.</p>
+            </div>
+
+            <div class="value-item">
+                <i class="bi bi-shield-check"></i>
+                <h3>Transparency</h3>
+                <p>Promoting transparent organizational processes.</p>
+            </div>
+
+            <div class="value-item">
+                <i class="bi bi-lightbulb"></i>
+                <h3>Development</h3>
+                <p>Supporting ideas, learning and constructive development.</p>
+            </div>
+
+            <div class="value-item">
+                <i class="bi bi-person-check"></i>
+                <h3>Responsibility</h3>
+                <p>Encouraging responsible participation and conduct.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- JOIN CTA -->
+<section class="about-cta">
+    <h2>Be Part of Bharitya Yuva Party</h2>
+    <p>Visit our membership page to learn how to join the organization.</p>
+
+    <a href="{{ url_for('join') }}" class="about-btn">
+        Join Us Now <i class="bi bi-arrow-right"></i>
+    </a>
+</section>
+
+{% endblock %}

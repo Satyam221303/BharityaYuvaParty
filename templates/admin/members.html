@@ -1,0 +1,310 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Members | BYP Admin{% endblock %}
+
+{% block content %}
+
+<style>
+.manage-page {
+    min-height: 70vh;
+    padding: 35px 20px;
+    background: #f4f6fa;
+}
+.manage-container {
+    max-width: 1450px;
+    margin: auto;
+}
+.manage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+.manage-header h2 {
+    color: #102342;
+    margin: 0 0 7px;
+}
+.manage-header p {
+    color: #64748b;
+    margin: 0;
+}
+.manage-btn {
+    display: inline-block;
+    background: #e77c19;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.manage-btn:hover {
+    background: #c7650d;
+    color: white;
+}
+.manage-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 4px 20px rgba(16,35,66,.06);
+}
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #d8e0eb;
+    border-radius: 7px;
+    font-size: 15px;
+}
+.search-form button {
+    background: #102342;
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.search-form .clear-btn {
+    background: #e8edf4;
+    color: #102342;
+    text-decoration: none;
+    padding: 12px 17px;
+    border-radius: 7px;
+}
+.member-table-wrap {
+    overflow-x: auto;
+}
+.member-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+.member-table th,
+.member-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e8edf3;
+    text-align: left;
+    white-space: nowrap;
+}
+.member-table th {
+    background: #f1f4f9;
+    color: #102342;
+}
+.member-table td {
+    color: #475569;
+}
+.member-photo {
+    width: 43px;
+    height: 43px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #e8edf4;
+}
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.status-public {
+    background: #dcfce7;
+    color: #166534;
+}
+.status-private {
+    background: #f1f5f9;
+    color: #475569;
+}
+.edit-btn,
+.delete-btn {
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 11px;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+}
+.edit-btn {
+    background: #2563eb;
+}
+.delete-btn {
+    background: #dc2626;
+}
+.delete-form {
+    display: inline;
+}
+.no-members {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #64748b !important;
+}
+@media(max-width:600px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+    .search-form input {
+        flex-basis: 100%;
+    }
+    .manage-card {
+        padding: 15px;
+    }
+}
+</style>
+
+<section class="manage-page">
+    <div class="manage-container">
+
+        <div class="manage-header">
+            <div>
+                <h2><i class="bi bi-people"></i> Manage Members</h2>
+                <p>View, search, edit and manage registered members.</p>
+            </div>
+
+            
+<div style="display:flex; gap:10px; flex-wrap:wrap;">
+
+    <a href="{{ url_for('export_members') }}" class="manage-btn">
+        <i class="bi bi-file-earmark-spreadsheet"></i>
+        Export CSV
+    </a>
+
+    <a href="{{ url_for('admin_add_member') }}" class="manage-btn">
+        <i class="bi bi-person-plus"></i>
+        Add New Member
+    </a>
+
+</div>
+
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="manage-card">
+
+            <form method="GET"
+                  action="{{ url_for('admin_members') }}"
+                  class="search-form">
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search }}"
+                    placeholder="Search by Member ID, name, mobile or district..."
+                >
+
+                <button type="submit">
+                    <i class="bi bi-search"></i> Search
+                </button>
+
+                <a href="{{ url_for('admin_members') }}" class="clear-btn">
+                    Clear
+                </a>
+            </form>
+
+            <div class="member-table-wrap">
+                <table class="member-table">
+
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Member ID</th>
+                            <th>Full Name</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>State</th>
+                            <th>District</th>
+                            <th>Public Profile</th>
+                            <th>Joined Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for member in members %}
+                        <tr>
+
+                            <td>
+                                {% if member.photo %}
+                                    <img
+                                        src="{{ url_for('static', filename=member.photo) }}"
+                                        class="member-photo"
+                                        alt="Member photo"
+                                    >
+                                {% else %}
+                                    <i class="bi bi-person-circle"
+                                       style="font-size:32px;color:#94a3b8;"></i>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ member.member_id }}</td>
+                            <td>{{ member.full_name }}</td>
+                            <td>{{ member.mobile }}</td>
+                            <td>{{ member.email or '-' }}</td>
+                            <td>{{ member.state }}</td>
+                            <td>{{ member.district }}</td>
+
+                            <td>
+                                {% if member.public_profile %}
+                                    <span class="status status-public">Public</span>
+                                {% else %}
+                                    <span class="status status-private">Private</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ member.joined_at }}</td>
+
+                            <td>
+                                <a
+                                    href="{{ url_for('admin_edit_member', member_id=member.id) }}"
+                                    class="edit-btn"
+                                >
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('admin_delete_member', member_id=member.id) }}"
+                                    class="delete-form"
+                                    onsubmit="return confirm('Are you sure you want to delete this member? This action cannot be undone.');"
+                                >
+                                    <button type="submit" class="delete-btn">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="10" class="no-members">
+                                <i class="bi bi-people"
+                                   style="font-size:35px;"></i>
+                                <br>
+                                No members found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Bharitya Yuva Party | Official Portal{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- TOP OFFICIAL BAR -->
+<div class="official-topbar">
+    <div class="topbar-left">
+        <span><i class="bi bi-shield-check"></i> BYP OFFICIAL PORTAL</span>
+    </div>
+
+    <div class="topbar-right">
+        <a href="/">Home</a>
+        <span>|</span>
+        <a href="/contact">Contact</a>
+        <span>|</span>
+        <span>Official Organization Website</span>
+    </div>
+</div>
+
+<!-- MAIN HEADER -->
+<header class="official-header">
+
+    <a href="/" class="official-brand">
+        <img src="{{ url_for('static', filename='images/logo.png.jpeg') }}"
+             alt="Bharitya Yuva Party Logo">
+
+        <div class="brand-text">
+            <h1>भारतीय युवा पार्टी</h1>
+            <span>BHARITYA YUVA PARTY</span>
+        </div>
+    </a>
+
+    <div class="party-name-marquee">
+        <div class="marquee-track">
+            <span>भारतीय युवा पार्टी ✦</span>
+            <span>भारतीय युवा पार्टी ✦</span>
+            <span>भारतीय युवा पार्टी ✦</span>
+        </div>
+    </div>
+
+    <div class="header-language">
+    <button type="button" onclick="changeLanguage('hi')">हिंदी</button>
+    <span>|</span>
+    <button type="button" onclick="changeLanguage('en')">English</button>
+</div>
+   
+
+</header>
+
+<!-- NAVIGATION -->
+<nav class="official-nav">
+
+    <a href="/" class="nav-home" data-translate="home">
+        <i class="bi bi-house-door"></i> Home
+    </a>
+
+    <a href="/about" data-translate="about">
+        <i class="bi bi-info-circle"></i> About Us
+    </a>
+
+    <a href="/members" data-translate="members">
+        <i class="bi bi-people"></i> Members
+    </a>
+
+    <a href="/join" data-translate="join">
+        <i class="bi bi-person-plus"></i> Join Us
+    </a>
+
+    <a href="/contact" data-translate="contact">
+        <i class="bi bi-envelope"></i> Contact
+    </a>
+
+    <a href="/admin/login" class="nav-admin">
+        <i class="bi bi-person-lock"></i> Admin Login
+    </a>
+
+</nav>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+    <div class="announcement-label">
+        <i class="bi bi-megaphone-fill"></i> LATEST UPDATES
+    </div>
+
+    <div class="announcement-content">
+        <div class="announcement-track">
+            <span>Welcome to the official Bharitya Yuva Party portal.</span>
+            <span>Membership information is available on the Join Us page.</span>
+            <span>For official enquiries, please visit the Contact page.</span>
+        </div>
+    </div>
+</div>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="official-footer">
+
+    <div class="footer-main">
+
+        <div class="footer-about">
+            <div class="footer-brand">
+                <img src="{{ url_for('static', filename='images/logo.png.jpeg') }}"
+                     alt="BYP Logo">
+                <div>
+                    <h3>भारतीय युवा पार्टी</h3>
+                    <span>BHARITYA YUVA PARTY</span>
+                </div>
+            </div>
+
+            <p>
+                Official information portal of Bharitya Yuva Party.
+                Explore organization information, membership and contact details.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/members">Members</a>
+            <a href="/join">Join Us</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Information</h3>
+            <a href="/contact">Contact</a>
+            <a href="/admin/login">Admin Login</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Bharitya Yuva Party. All Rights Reserved.
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Bharitya Yuva Party{% endblock %}
+
+{% block content %}
+
+<style>
+.login-wrapper {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    background: #f4f6fa;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(16,35,66,.12);
+    border-top: 5px solid #e77c19;
+}
+
+.login-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.login-card h2 {
+    text-align: center;
+    color: #102342;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.login-card label {
+    display: block;
+    color: #102342;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.login-card input:focus {
+    border-color: #e77c19;
+    box-shadow: 0 0 0 3px rgba(231,124,25,.12);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #102342;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #e77c19;
+}
+
+.login-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+@media(max-width:480px) {
+    .login-card { padding: 25px; }
+}
+</style>
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.png.jpeg') }}"
+            class="login-logo"
+            alt="BYP Logo"
+        >
+
+        <h2>Admin Login</h2>
+
+        <p class="login-subtitle">
+            Bharitya Yuva Party Administration Portal
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter admin username"
+                autocomplete="username"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter admin password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" class="login-btn">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Secure Login
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            © 2026 Bharitya Yuva Party
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

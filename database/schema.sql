@@ -1,0 +1,25 @@
+
+USE byp_database;
+
+CREATE TABLE IF NOT EXISTS admins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    member_id VARCHAR(30) UNIQUE NOT NULL,
+    full_name VARCHAR(120) NOT NULL,
+    father_name VARCHAR(120),
+    mobile VARCHAR(15) NOT NULL,
+    email VARCHAR(150),
+    state VARCHAR(100),
+    district VARCHAR(100),
+    address TEXT,
+    photo VARCHAR(255),
+    consent BOOLEAN NOT NULL DEFAULT FALSE,
+    public_profile BOOLEAN NOT NULL DEFAULT FALSE,
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

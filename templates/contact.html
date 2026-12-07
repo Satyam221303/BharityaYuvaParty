@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- CONTACT HERO -->
+<section class="contact-hero">
+    <div class="contact-hero-content">
+        <span class="contact-tag">BHARATIYA YUVA PARTY</span>
+        <h1>Contact Us</h1>
+        <p>We welcome your questions, suggestions and feedback.</p>
+        <a href="#contact-form" class="contact-hero-btn">
+            Send a Message <i class="bi bi-arrow-down"></i>
+        </a>
+    </div>
+</section>
+
+<!-- CONTACT INFORMATION -->
+<section class="contact-section">
+    <div class="contact-container">
+
+        <div class="contact-heading">
+            <span>GET IN TOUCH</span>
+            <h2>We Would Love to Hear From You</h2>
+            <p>Use the contact details below or send us a message.</p>
+        </div>
+
+        <div class="contact-layout">
+
+            <!-- LEFT INFORMATION -->
+            <div class="contact-info">
+
+                <h3>Contact Information</h3>
+                <p class="contact-info-description">
+                    Reach out to us for general enquiries and
+                    membership-related questions.
+                </p>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-envelope-fill"></i>
+                    </div>
+                    <div>
+                        <h4>Email Address</h4>
+                        <p>bharatiyayuvaparty@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-telephone-fill"></i>
+                    </div>
+                    <div>
+                        <h4>Phone Number</h4>
+                        <p>+91 8175049002</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div>
+                        <h4>Office Address</h4>
+                        <p>Gopiganj, Bhadohi, Uttar Pradesh – 221303, India</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-note">
+                    <i class="bi bi-info-circle"></i>
+                    Please use the message form for general enquiries.
+                </div>
+
+            </div>
+
+            <!-- RIGHT CONTACT FORM -->
+            <div class="contact-form-card" id="contact-form">
+
+                <div class="contact-form-heading">
+                    <span>SEND US A MESSAGE</span>
+                    <h3>Write to Us</h3>
+                    <p>Fill in the form and submit your message.</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="contact-alert {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('contact') }}" method="POST">
+
+                    <div class="contact-form-row">
+
+                        <div class="contact-field">
+                            <label>Full Name *</label>
+                            <input type="text" name="name"
+                                   placeholder="Enter your name"
+                                   maxlength="120" required>
+                        </div>
+
+                        <div class="contact-field">
+                            <label>Email Address *</label>
+                            <input type="email" name="email"
+                                   placeholder="Enter your email"
+                                   maxlength="150" required>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-field">
+                        <label>Subject *</label>
+                        <input type="text" name="subject"
+                               placeholder="Enter message subject"
+                               maxlength="180" required>
+                    </div>
+
+                    <div class="contact-field">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="mobile"
+                               placeholder="Enter 10 digit mobile number"
+                               pattern="[0-9]{10}" maxlength="10">
+                    </div>
+
+                    <div class="contact-field">
+                        <label>Your Message *</label>
+                        <textarea name="message" rows="5"
+                                  placeholder="Write your message here..."
+                                  maxlength="5000" required></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-submit-btn">
+                        Send Message <i class="bi bi-send-fill"></i>
+                    </button>
+
+                    <p class="contact-form-note">
+                        * Required fields
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM SECTION -->
+<section class="contact-bottom">
+    <h2>Thank You for Connecting With Us</h2>
+    <p>We appreciate your interest and feedback.</p>
+</section>
+
+{% endblock %}

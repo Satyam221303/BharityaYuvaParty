@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Bharitya Yuva Party{% endblock %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+<section class="official-hero">
+
+    <div class="hero-background-decoration"></div>
+
+    <div class="hero-inner">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                <i class="bi bi-star-fill"></i>
+                BHARITYA YUVA PARTY
+            </span>
+
+            <h1>
+    <span data-translate="hero1">A Platform for</span>
+    <span data-translate="hero2">Young Voices</span>
+</h1>
+
+<p data-translate="description">
+    Welcome to the official portal of Bharitya Yuva Party.
+    Explore organization information, its stated vision,
+    activities and membership details.
+</p>
+
+            <div class="hero-buttons">
+                <a href="/about" class="btn-primary">
+                    Explore About Us
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+                <a href="/join" class="btn-secondary">
+                    Membership Information
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image-area">
+
+            <div class="hero-circle circle-one"></div>
+            <div class="hero-circle circle-two"></div>
+
+            <div class="hero-logo-card">
+                <img src="{{ url_for('static', filename='images/logo.png.jpeg') }}"
+                     alt="Bharitya Yuva Party Official Logo">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUICK INFORMATION -->
+<section class="quick-info-section">
+
+    <div class="section-title">
+        <span>ORGANIZATION INFORMATION</span>
+        <h2>Welcome to Bharitya Yuva Party</h2>
+        <p>
+            Access official organization information and available services.
+        </p>
+    </div>
+
+    <div class="quick-info-grid">
+
+        <a href="/about" class="quick-info-card">
+            <div class="quick-icon">
+                <i class="bi bi-building"></i>
+            </div>
+            <div>
+                <h3>About Organization</h3>
+                <p>Read about the organization and its background.</p>
+            </div>
+            <i class="bi bi-arrow-right card-arrow"></i>
+        </a>
+
+        <a href="/about" class="quick-info-card">
+            <div class="quick-icon">
+                <i class="bi bi-eye"></i>
+            </div>
+            <div>
+                <h3>Vision & Mission</h3>
+                <p>Explore the published vision and mission.</p>
+            </div>
+            <i class="bi bi-arrow-right card-arrow"></i>
+        </a>
+
+        <a href="/members" class="quick-info-card">
+            <div class="quick-icon">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <h3>Organization Members</h3>
+                <p>View publicly approved member information.</p>
+            </div>
+            <i class="bi bi-arrow-right card-arrow"></i>
+        </a>
+
+        <a href="/join" class="quick-info-card">
+            <div class="quick-icon">
+                <i class="bi bi-person-plus"></i>
+            </div>
+            <div>
+                <h3>Membership</h3>
+                <p>Read the membership registration information.</p>
+            </div>
+            <i class="bi bi-arrow-right card-arrow"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="home-about-section">
+
+    <div class="about-image-box">
+        <img src="{{ url_for('static', filename='images/logo.png.jpeg') }}"
+             alt="BYP Logo">
+    </div>
+
+    <div class="about-text-box">
+
+        <span class="section-label">ABOUT THE ORGANIZATION</span>
+
+        <h2>About Bharitya Yuva Party</h2>
+
+        <p>
+            This portal provides information about Bharitya Yuva Party,
+            its organizational structure, published objectives,
+            activities and membership process.
+        </p>
+
+        <a href="/about" class="btn-primary">
+            Read More <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- MEMBERSHIP BANNER -->
+<section class="membership-banner">
+
+    <div>
+        <span>MEMBERSHIP INFORMATION</span>
+        <h2>Membership & Registration</h2>
+        <p>
+            Visit the membership page to review registration information
+            and the applicable requirements.
+        </p>
+    </div>
+
+    <a href="/join" class="btn-light">
+        Visit Join Us <i class="bi bi-arrow-right"></i>
+    </a>
+
+</section>
+
+{% endblock %}

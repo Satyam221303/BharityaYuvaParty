@@ -1,0 +1,21 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Flask
+instance/
+*.log
+
+# Private uploads
+static/uploads/members/*
+!static/uploads/members/.gitkeep
+
+# Editor files
+.vscode/
+.DS_Store
+Thumbs.db

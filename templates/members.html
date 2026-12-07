@@ -1,0 +1,157 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- MEMBERS HERO -->
+<section class="members-hero">
+    <div class="members-hero-content">
+        <span class="members-tag">OUR ORGANIZATION</span>
+        <h1>Meet Our Members</h1>
+        <p>
+            Meet the members of Bharitya Yuva Party
+            who have chosen to make their profiles public.
+        </p>
+
+        <a href="{{ url_for('join') }}" class="members-join-btn">
+            <i class="bi bi-person-plus"></i> Become a Member
+        </a>
+    </div>
+</section>
+
+<!-- MEMBERS SECTION -->
+<section class="members-section">
+
+    <div class="members-container">
+
+        <div class="members-heading">
+            <span>OUR COMMUNITY</span>
+            <h2>Registered Members</h2>
+            <div class="members-line"></div>
+            <p>Explore publicly listed member profiles.</p>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="members-search">
+            <i class="bi bi-search"></i>
+            <input
+                type="text"
+                id="memberSearch"
+                placeholder="Search by name, Member ID, state or district..."
+                onkeyup="searchMembers()"
+            >
+        </div>
+
+        <!-- MEMBER CARDS -->
+        <div class="members-grid" id="membersGrid">
+
+            {% for member in members %}
+
+            <div class="member-card">
+
+                <div class="member-card-top"></div>
+
+                <div class="member-photo">
+
+                    {% if member.photo %}
+                    
+                    <img
+        src="{{ url_for('static', filename=member.photo) }}"
+        alt="Member photo"
+        onerror="this.onerror=null; this.src='/static/images/logo.png.jpeg';"
+>
+
+                    {% else %}
+                    <div class="member-default-photo">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="member-info">
+
+                    <h3>{{ member.full_name }}</h3>
+
+                    <span class="member-id">
+                        {{ member.member_id }}
+                    </span>
+
+                    <div class="member-location">
+                        <p>
+                            <i class="bi bi-geo-alt"></i>
+                            {{ member.district or "Not specified" }},
+                            {{ member.state or "Not specified" }}
+                        </p>
+                    </div>
+
+                    <div class="member-status">
+                        <i class="bi bi-patch-check-fill"></i>
+                        Public Member Profile
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="members-empty">
+                <i class="bi bi-people"></i>
+                <h3>No Public Members Yet</h3>
+                <p>Public member profiles will appear here when available.</p>
+                <a href="{{ url_for('join') }}" class="members-join-btn">
+                    Join Our Organization
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p id="noSearchResults" class="no-search-results" style="display:none;">
+            No matching members found.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- JOIN CTA -->
+<section class="members-cta">
+    <h2>Become Part of Our Organization</h2>
+    <p>Visit our membership page to learn how to register.</p>
+
+    <a href="{{ url_for('join') }}" class="members-join-btn">
+        Join Us Now <i class="bi bi-arrow-right"></i>
+    </a>
+</section>
+
+<script>
+function searchMembers() {
+    const searchValue = document
+        .getElementById("memberSearch")
+        .value.toLowerCase();
+
+    const cards = document.querySelectorAll(".member-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const matched = text.includes(searchValue);
+
+        card.style.display = matched ? "" : "none";
+
+        if (matched) {
+            visibleCount++;
+        }
+    });
+
+    const noResults = document.getElementById("noSearchResults");
+
+    noResults.style.display =
+        cards.length > 0 && visibleCount === 0 ? "block" : "none";
+}
+</script>
+
+{% endblock %}

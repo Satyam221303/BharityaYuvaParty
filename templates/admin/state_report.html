@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="admin-section" style="padding:40px 20px;">
+
+    <div style="max-width:1100px; margin:auto;">
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:25px;">
+
+            <div>
+                <h1 style="color:#102342; margin-bottom:8px;">
+                    <i class="bi bi-bar-chart-line"></i>
+                    State-wise Report
+                </h1>
+                <p style="color:#64748b;">
+                    Registered members by state
+                </p>
+            </div>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="manage-btn">
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        <div style="background:white; padding:25px; border-radius:14px; box-shadow:0 5px 20px rgba(0,0,0,0.06); overflow-x:auto;">
+
+            <h3 style="color:#102342; margin-bottom:20px;">
+                State Membership Summary
+            </h3>
+
+            <table style="width:100%; border-collapse:collapse;">
+
+                <thead>
+                    <tr style="background:#102342; color:white;">
+                        <th style="padding:14px; text-align:left;">S.No.</th>
+                        <th style="padding:14px; text-align:left;">State</th>
+                        <th style="padding:14px; text-align:center;">Total Members</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for report in state_reports %}
+                    <tr style="border-bottom:1px solid #e2e8f0;">
+                        <td style="padding:14px;">{{ loop.index }}</td>
+                        <td style="padding:14px;">
+                            {{ report.state }}
+                        </td>
+                        <td style="padding:14px; text-align:center; font-weight:bold; color:#e87519;">
+                            {{ report.total_members }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" style="padding:25px; text-align:center; color:#64748b;">
+                            No member records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+            <div style="margin-top:20px; padding:15px; background:#f1f5f9; border-radius:8px;">
+                <strong>Total States:</strong> {{ state_reports|length }}
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

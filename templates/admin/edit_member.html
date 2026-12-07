@@ -1,0 +1,254 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Member | BYP Admin{% endblock %}
+
+{% block content %}
+
+<style>
+.edit-page {
+    background: #f4f6fa;
+    padding: 40px 20px;
+    min-height: 70vh;
+}
+.edit-card {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(16,35,66,.08);
+}
+.edit-heading {
+    border-bottom: 1px solid #e5eaf1;
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+.edit-heading h2 {
+    color: #102342;
+}
+.edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.edit-group {
+    margin-bottom: 16px;
+}
+.edit-group.full {
+    grid-column: 1 / -1;
+}
+.edit-group label {
+    display: block;
+    color: #102342;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.edit-group input,
+.edit-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8e0eb;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.edit-group textarea {
+    min-height: 100px;
+}
+.edit-group input:focus,
+.edit-group textarea:focus {
+    outline: none;
+    border-color: #e77c19;
+}
+.edit-id {
+    background: #fff5e9;
+    color: #8a4b0b;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+}
+.edit-photo {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+.edit-consent {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 9px;
+    margin-top: 20px;
+}
+.edit-consent label {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #334155;
+}
+.edit-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+.edit-save, .edit-cancel {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+.edit-save {
+    background: #102342;
+    color: white;
+}
+.edit-save:hover {
+    background: #e77c19;
+}
+.edit-cancel {
+    background: #e8edf4;
+    color: #102342;
+}
+@media(max-width:650px) {
+    .edit-grid {
+        grid-template-columns: 1fr;
+    }
+    .edit-group.full {
+        grid-column: auto;
+    }
+    .edit-card {
+        padding: 20px 15px;
+    }
+}
+</style>
+
+<section class="edit-page">
+    <div class="edit-card">
+
+        <div class="edit-heading">
+            <h2><i class="bi bi-pencil-square"></i> Edit Member</h2>
+            <p>Update registered member information.</p>
+        </div>
+
+        <div class="edit-id">
+            <strong>Member ID:</strong> {{ member.member_id }}
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              action="{{ url_for('admin_edit_member', member_id=member.id) }}">
+
+            <div class="edit-grid">
+
+                <div class="edit-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="full_name"
+                           value="{{ member.full_name }}"
+                           maxlength="120" required>
+                </div>
+
+                <div class="edit-group">
+                    <label>Father's Name</label>
+                    <input type="text" name="father_name"
+                           value="{{ member.father_name or '' }}"
+                           maxlength="120">
+                </div>
+
+                <div class="edit-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" name="mobile"
+                           value="{{ member.mobile }}"
+                           maxlength="15" required>
+                </div>
+
+                <div class="edit-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           value="{{ member.email or '' }}"
+                           maxlength="150">
+                </div>
+
+                <div class="edit-group">
+                    <label>State *</label>
+                    <input type="text" name="state"
+                           value="{{ member.state }}"
+                           maxlength="100" required>
+                </div>
+
+                <div class="edit-group">
+                    <label>District *</label>
+                    <input type="text" name="district"
+                           value="{{ member.district }}"
+                           maxlength="100" required>
+                </div>
+
+                <div class="edit-group full">
+                    <label>Full Address</label>
+                    <textarea name="address">{{ member.address or '' }}</textarea>
+                </div>
+
+                <div class="edit-group full">
+                    <label>Current Photo</label>
+
+                    {% if member.photo %}
+                        <br>
+                        <img
+                            src="{{ url_for('static', filename=member.photo) }}"
+                            class="edit-photo"
+                            alt="Current member photo">
+                    {% else %}
+                        <p>No photo uploaded.</p>
+                    {% endif %}
+
+                    <label>Upload New Photo (Optional)</label>
+                    <input type="file" name="photo"
+                           accept=".png,.jpg,.jpeg,.webp">
+                    <small>PNG, JPG, JPEG or WEBP. Maximum 5 MB.</small>
+                </div>
+
+            </div>
+
+            <div class="edit-consent">
+
+                <label>
+                    <input type="checkbox" name="consent"
+                           {% if member.consent %}checked{% endif %}
+                           required>
+                    <span>Member has provided consent for information collection and storage. *</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" name="public_profile"
+                           {% if member.public_profile %}checked{% endif %}>
+                    <span>Permission is available to display this member's name, photo, state and district publicly.</span>
+                </label>
+
+            </div>
+
+            <div class="edit-buttons">
+                <button type="submit" class="edit-save">
+                    <i class="bi bi-check-circle"></i> Update Member
+                </button>
+
+                <a href="{{ url_for('admin_members') }}"
+                   class="edit-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}
